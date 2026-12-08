@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://priyanshuedits.github.io/PRIYANSHU-PORTFOLIO-/sitemap.xml
+Sitemap: https://priyanshuedits.github.io/sitemap.xml
