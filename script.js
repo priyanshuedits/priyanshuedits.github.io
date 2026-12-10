@@ -6,6 +6,8 @@
   var year = d.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   /* mobile menu */
   var burger = d.querySelector('.burger'), menu = d.getElementById('menu');
   function setMenu(open) {
@@ -56,6 +58,69 @@
       box.replaceChild(f, btn);
     });
   });
+
+  /* count-up on the headline price, once, when it scrolls into view */
+  var amt = d.getElementById('amt');
+  if (amt) {
+    var to = parseInt(amt.dataset.to, 10) || 0;
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      amt.textContent = '\u20B9' + to;
+    } else {
+      var counted = false;
+      var ao = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting && !counted) {
+            counted = true; ao.unobserve(en.target);
+            var start = null, dur = 900;
+            function step(ts) {
+              if (!start) start = ts;
+              var p = Math.min((ts - start) / dur, 1);
+              var eased = 1 - Math.pow(1 - p, 3);
+              amt.textContent = '\u20B9' + Math.round(eased * to);
+              if (p < 1) requestAnimationFrame(step);
+            }
+            requestAnimationFrame(step);
+          }
+        });
+      }, { threshold: 0.6 });
+      ao.observe(amt);
+    }
+  }
+
+  /* 3D tilt-on-hover for cards — CSS-only transform, no library.
+     Skipped on touch/coarse pointers, where hover doesn't apply anyway. */
+  if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    d.querySelectorAll('.svc a, .work, .channel').forEach(function (card) {
+      card.classList.add('tilt');
+      card.addEventListener('pointermove', function (e) {
+        var r = card.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width - 0.5;
+        var py = (e.clientY - r.top) / r.height - 0.5;
+        card.style.setProperty('--rx', (-py * 10).toFixed(2) + 'deg');
+        card.style.setProperty('--ry', (px * 12).toFixed(2) + 'deg');
+      });
+      card.addEventListener('pointerleave', function () {
+        card.style.setProperty('--rx', '0deg'); card.style.setProperty('--ry', '0deg');
+      });
+    });
+  }
+
+  /* subtle scroll parallax on the hero glows — depth cue, not a library */
+  if (!reduceMotion) {
+    var glows = d.querySelectorAll('.glow');
+    if (glows.length) {
+      var ticking = false;
+      window.addEventListener('scroll', function () {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(function () {
+          var y = window.scrollY;
+          glows.forEach(function (g, i) { g.style.transform = 'translateY(' + (y * (0.08 + i * 0.05)) + 'px)'; });
+          ticking = false;
+        });
+      }, { passive: true });
+    }
+  }
 
   /* inquiry form -> WhatsApp message */
   var form = d.getElementById('inquiry');
