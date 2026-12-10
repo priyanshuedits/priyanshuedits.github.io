@@ -50,9 +50,19 @@ ul,ol{padding:0;list-style:none}
 /* HERO */
 .hero{position:relative;padding:clamp(128px,20vh,190px) 0 clamp(64px,9vw,110px);overflow:hidden}
 .hero3d{position:absolute;right:-4%;top:6%;width:min(48vw,620px);height:min(48vw,620px);z-index:0;pointer-events:none}
-.hero3d canvas{width:100%!important;height:100%!important}
-.hero3d.is-static{background:radial-gradient(60% 60% at 60% 40%,rgba(139,92,246,.35),transparent 70%)}
-@media (max-width:900px){.hero3d{display:none}}
+[data-scene] canvas{width:100%!important;height:100%!important}
+[data-scene].is-static{background:radial-gradient(60% 60% at 60% 40%,rgba(139,92,246,.35),transparent 70%);border-radius:50%}
+.shape3d{position:absolute;right:0;top:-10px;width:120px;height:120px;pointer-events:none}
+.coin3d{position:absolute;right:clamp(8px,3vw,32px);top:50%;transform:translateY(-50%);width:110px;height:110px;pointer-events:none}
+@media (max-width:900px){
+  .hero3d{position:static;width:100%;height:220px;margin-top:28px;right:auto;top:auto}
+}
+@media (max-width:560px){
+  .hero3d{height:170px}
+  .shape3d{width:72px;height:72px}
+  .coin3d{width:72px;height:72px;right:8px}
+  .price-main{padding-right:88px!important}
+}
 .glow{position:absolute;pointer-events:none;border-radius:50%;filter:blur(90px);opacity:.55;will-change:transform}
 .glow-a{width:min(720px,90vw);height:min(720px,90vw);left:-12%;top:-18%;background:radial-gradient(closest-side,rgba(124,58,237,.55),transparent)}
 .glow-b{width:min(620px,80vw);height:min(620px,80vw);right:-10%;top:8%;background:radial-gradient(closest-side,rgba(99,60,220,.4),transparent)}
