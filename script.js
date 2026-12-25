@@ -6,8 +6,6 @@
   var year = d.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
   /* mobile menu */
   var burger = d.querySelector('.burger'), menu = d.getElementById('menu');
   function setMenu(open) {
@@ -59,69 +57,6 @@
     });
   });
 
-  /* count-up on the headline price, once, when it scrolls into view */
-  var amt = d.getElementById('amt');
-  if (amt) {
-    var to = parseInt(amt.dataset.to, 10) || 0;
-    if (reduceMotion || !('IntersectionObserver' in window)) {
-      amt.textContent = '\u20B9' + to;
-    } else {
-      var counted = false;
-      var ao = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) {
-          if (en.isIntersecting && !counted) {
-            counted = true; ao.unobserve(en.target);
-            var start = null, dur = 900;
-            function step(ts) {
-              if (!start) start = ts;
-              var p = Math.min((ts - start) / dur, 1);
-              var eased = 1 - Math.pow(1 - p, 3);
-              amt.textContent = '\u20B9' + Math.round(eased * to);
-              if (p < 1) requestAnimationFrame(step);
-            }
-            requestAnimationFrame(step);
-          }
-        });
-      }, { threshold: 0.6 });
-      ao.observe(amt);
-    }
-  }
-
-  /* 3D tilt-on-hover for cards — CSS-only transform, no library.
-     Skipped on touch/coarse pointers, where hover doesn't apply anyway. */
-  if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    d.querySelectorAll('.svc a, .work, .channel').forEach(function (card) {
-      card.classList.add('tilt');
-      card.addEventListener('pointermove', function (e) {
-        var r = card.getBoundingClientRect();
-        var px = (e.clientX - r.left) / r.width - 0.5;
-        var py = (e.clientY - r.top) / r.height - 0.5;
-        card.style.setProperty('--rx', (-py * 10).toFixed(2) + 'deg');
-        card.style.setProperty('--ry', (px * 12).toFixed(2) + 'deg');
-      });
-      card.addEventListener('pointerleave', function () {
-        card.style.setProperty('--rx', '0deg'); card.style.setProperty('--ry', '0deg');
-      });
-    });
-  }
-
-  /* subtle scroll parallax on the hero glows — depth cue, not a library */
-  if (!reduceMotion) {
-    var glows = d.querySelectorAll('.glow');
-    if (glows.length) {
-      var ticking = false;
-      window.addEventListener('scroll', function () {
-        if (ticking) return;
-        ticking = true;
-        requestAnimationFrame(function () {
-          var y = window.scrollY;
-          glows.forEach(function (g, i) { g.style.transform = 'translateY(' + (y * (0.08 + i * 0.05)) + 'px)'; });
-          ticking = false;
-        });
-      }, { passive: true });
-    }
-  }
-
   /* inquiry form -> WhatsApp message */
   var form = d.getElementById('inquiry');
   if (form) {
@@ -139,4 +74,69 @@
       if (!w) window.location.href = url;
     });
   }
+})();
+
+/* ===== 3D + motion upgrade ===== */
+(function () {
+  'use strict';
+  var d = document, reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  /* split hero name into letters (accessible copy kept) */
+  var name = d.querySelector('.h1-name');
+  if (name && !reduce) {
+    var txt = name.textContent.trim();
+    name.innerHTML = '<span class="sr">' + txt + '</span><span aria-hidden="true">' +
+      txt.split('').map(function (c, i) { return '<span class="ch" style="--i:' + i + '">' + c + '</span>'; }).join('') + '</span>';
+  }
+
+  /* scroll progress + light parallax */
+  var bar = d.querySelector('.progress'), par = d.querySelectorAll('[data-par]'), ticking = false;
+  function onScroll() {
+    var y = window.scrollY, max = d.documentElement.scrollHeight - window.innerHeight;
+    if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(y / max, 1) : 0) + ')';
+    if (!reduce) par.forEach(function (el) { el.style.transform = 'translate3d(0,' + (y * parseFloat(el.dataset.par)).toFixed(1) + 'px,0)'; });
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+
+  /* pause the 3D ring when off-screen or tab hidden */
+  var rw = d.querySelector('.ring-wrap');
+  if (rw && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) { rw.classList.toggle('paused', !e[0].isIntersecting); }).observe(rw);
+  }
+  d.addEventListener('visibilitychange', function () { if (rw) rw.classList.toggle('paused', d.hidden); });
+
+  if (!fine || reduce) return;
+
+  /* hero: cursor spotlight + ring parallax tilt */
+  var hero = d.querySelector('.hero'), spot = d.querySelector('.spot'), tilt = d.querySelector('.ring-tilt');
+  if (hero) hero.addEventListener('pointermove', function (e) {
+    var r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    if (spot) { spot.style.setProperty('--mx', (x * 100) + '%'); spot.style.setProperty('--my', (y * 100) + '%'); }
+    if (tilt) { tilt.style.setProperty('--ry', ((x - .5) * 22) + 'deg'); tilt.style.setProperty('--rx', ((.5 - y) * 12) + 'deg'); }
+  });
+  if (hero) hero.addEventListener('pointerleave', function () { if (tilt) { tilt.style.setProperty('--ry', '0deg'); tilt.style.setProperty('--rx', '0deg'); } });
+
+  /* 3D tilt + glare on cards */
+  d.querySelectorAll('.tilt').forEach(function (el) {
+    el.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      el.classList.add('hot');
+      el.style.setProperty('--gx', (x * 100) + '%'); el.style.setProperty('--gy', (y * 100) + '%');
+      el.style.transform = 'perspective(900px) rotateX(' + ((.5 - y) * 9) + 'deg) rotateY(' + ((x - .5) * 11) + 'deg) translateZ(6px)';
+    });
+    el.addEventListener('pointerleave', function () { el.classList.remove('hot'); el.style.transform = ''; });
+  });
+
+  /* magnetic buttons */
+  d.querySelectorAll('.hero .btn, .contact .btn').forEach(function (b) {
+    b.addEventListener('pointermove', function (e) {
+      var r = b.getBoundingClientRect();
+      b.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * .14) + 'px,' + ((e.clientY - r.top - r.height / 2) * .22) + 'px)';
+    });
+    b.addEventListener('pointerleave', function () { b.style.transform = ''; });
+  });
 })();
