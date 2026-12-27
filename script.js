@@ -42,6 +42,11 @@
     d.querySelectorAll('main section[id]').forEach(function (s) { so.observe(s); });
   }
 
+  /* one sample video at a time */
+  d.addEventListener('play', function (e) {
+    d.querySelectorAll('video').forEach(function (v) { if (v !== e.target) v.pause(); });
+  }, true);
+
   /* YouTube: load the real player only when tapped */
   d.querySelectorAll('.yt').forEach(function (box) {
     var btn = box.querySelector('.yt-btn'), img = btn && btn.querySelector('img');
