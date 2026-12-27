@@ -108,6 +108,17 @@
   }
   d.addEventListener('visibilitychange', function () { if (rw) rw.classList.toggle('paused', d.hidden); });
 
+  /* phones: finger drag tilts the ring, like the mouse on PC */
+  var th = d.querySelector('.hero'), tr = d.querySelector('.ring-tilt');
+  if (th && tr && !fine && !reduce) {
+    th.addEventListener('touchmove', function (e) {
+      var r = th.getBoundingClientRect(), t = e.touches[0];
+      tr.style.setProperty('--ry', (((t.clientX - r.left) / r.width - .5) * 40) + 'deg');
+      tr.style.setProperty('--rx', ((.5 - (t.clientY - r.top) / r.height) * 14) + 'deg');
+    }, { passive: true });
+    th.addEventListener('touchend', function () { tr.style.setProperty('--ry', '0deg'); tr.style.setProperty('--rx', '0deg'); });
+  }
+
   if (!fine || reduce) return;
 
   /* hero: cursor spotlight + ring parallax tilt */

@@ -241,3 +241,14 @@ h1{perspective:900px}
   .hero-copy{padding-top:clamp(8px,2vw,32px)}
   .ring-wrap{margin-top:clamp(-170px,-10.5vw,-80px);height:clamp(400px,38vw,540px)}
 }
+
+/* ===== MOBILE: same 3D as PC ===== */
+@media (max-width:900px){
+  .hero-grid .ring-wrap{order:-1;height:390px;--fw:128px;--rz:215px;perspective:900px;margin-top:0;touch-action:pan-y}
+}
+@media (max-width:360px){
+  .hero-grid .ring-wrap{height:350px;--fw:112px;--rz:185px}
+}
+@media (min-width:901px) and (max-width:1100px){
+  .hero-grid .ring-wrap{--fw:118px;--rz:185px}
+}
