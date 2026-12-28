@@ -156,3 +156,17 @@
     b.addEventListener('pointerleave', function () { b.style.transform = ''; });
   });
 })();
+
+/* price calculator */
+(function () {
+  var sel = document.getElementById('calc-len');
+  if (!sel) return;
+  function update() {
+    var v = sel.value.split('|'), price = +v[0] ? '\u20B9' + v[0] : 'Ask on WhatsApp';
+    document.getElementById('calc-price').textContent = price;
+    document.getElementById('calc-wa').href = 'https://wa.me/919817357347?text=' +
+      encodeURIComponent('Hi Priyanshu, I want a video edited. Length: ' + v[1] + (+v[0] ? '. Estimate: ' + price + '.' : '. Please share the price.'));
+  }
+  sel.addEventListener('change', update);
+  update();
+})();
