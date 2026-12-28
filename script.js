@@ -170,3 +170,12 @@
   sel.addEventListener('change', update);
   update();
 })();
+
+/* visitor count (GoatCounter) */
+fetch('https://priyanshuedits.goatcounter.com/counter/TOTAL.json')
+  .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+  .then(function (j) {
+    var p = document.getElementById('visits');
+    if (p && j.count) { p.querySelector('strong').textContent = j.count; p.hidden = false; }
+  })
+  .catch(function () {});
