@@ -213,3 +213,38 @@ fetch('https://priyanshuedits.goatcounter.com/counter/TOTAL.json')
   });
   t.parentNode.replaceChild(f, t);
 })();
+
+/* chat bot: ready-made answers */
+(function () {
+  var qa = [
+    ['Price?', 'Up to 10 minutes: \u20B9100. 10-20 minutes: \u20B9300. 20-30 minutes: \u20B9700. Longer videos: ask on WhatsApp.'],
+    ['What do you edit?', 'Anime, gaming, Reels, YouTube Shorts and cinematic videos.'],
+    ['Delivery time?', 'It depends on the video. Please ask on WhatsApp before ordering.'],
+    ['Samples?', 'Scroll to "Selected work" to watch my edits.'],
+    ['How to order?', 'Tap "WhatsApp" below and send your clips, video length and style.']
+  ];
+  var btn = document.createElement('button'), box = document.createElement('div');
+  btn.type = 'button'; btn.className = 'bot-btn'; btn.textContent = '\uD83E\uDD16';
+  btn.setAttribute('aria-label', 'Open chat bot');
+  box.className = 'bot-box'; box.hidden = true;
+  box.innerHTML = '<div class="bot-log" aria-live="polite"></div><div class="bot-q"></div>';
+  var log = box.firstChild, q = box.lastChild;
+  function say(text, me) {
+    var m = document.createElement('div');
+    if (me) m.className = 'me';
+    m.textContent = text; log.appendChild(m); log.scrollTop = log.scrollHeight;
+  }
+  qa.forEach(function (x) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = x[0];
+    b.onclick = function () { say(x[0], true); say(x[1]); };
+    q.appendChild(b);
+  });
+  var a = document.createElement('a');
+  a.textContent = 'WhatsApp'; a.target = '_blank'; a.rel = 'noopener';
+  a.href = 'https://wa.me/919817357347?text=Hi%20Priyanshu%2C%20I%20need%20a%20video%20edited.';
+  q.appendChild(a);
+  say('Hi! I am the assistant bot. Tap a question below.');
+  btn.onclick = function () { box.hidden = !box.hidden; };
+  document.body.appendChild(box); document.body.appendChild(btn);
+})();
