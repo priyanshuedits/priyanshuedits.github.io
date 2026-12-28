@@ -257,3 +257,17 @@ h1{perspective:900px}
 .calc{grid-column:1/-1;order:3;display:grid;gap:12px;justify-items:start;border-top:1px solid var(--line);padding:24px 28px 28px;width:100%}
 .calc select{width:100%;max-width:420px;padding:14px;border-radius:12px;background:var(--surface-2);color:var(--text);border:1px solid var(--line);font:inherit}
 .calc strong{font-size:2rem;color:var(--accent-ink);margin-left:8px}
+
+/* ===== extra animations ===== */
+#fx-dots{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+#fx-dots i{position:absolute;bottom:-10px;border-radius:50%;background:var(--accent-ink);box-shadow:0 0 8px var(--accent);opacity:0;animation:fx-up linear infinite}
+@keyframes fx-up{10%,80%{opacity:.45}to{transform:translateY(-105vh);opacity:0}}
+.fx-l{display:inline-block;animation:fx-in .6s cubic-bezier(.2,1.4,.4,1) backwards}
+@keyframes fx-in{from{opacity:0;transform:translateY(40px) rotateX(-80deg)}}
+.btn{transition:transform .2s,box-shadow .2s}
+.btn:hover,.btn:active{transform:scale(1.04);box-shadow:0 0 24px var(--accent)}
+.work:active,.price:active{transform:scale(1.02);transition:transform .2s}
+.fx-wa{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:90;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#25d366;animation:fx-pulse 2s infinite}
+@keyframes fx-pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}100%{box-shadow:0 0 0 18px rgba(37,211,102,0)}}
+footer{padding-bottom:88px}
+@media (prefers-reduced-motion:reduce){#fx-dots{display:none}.fx-l,.fx-wa{animation:none}}

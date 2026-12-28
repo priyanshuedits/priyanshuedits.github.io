@@ -179,3 +179,37 @@ fetch('https://priyanshuedits.goatcounter.com/counter/TOTAL.json')
     if (p && j.count) { p.querySelector('strong').textContent = j.count; p.hidden = false; }
   })
   .catch(function () {});
+
+/* extra animations */
+(function () {
+  var a = document.createElement('a');
+  a.className = 'fx-wa'; a.target = '_blank'; a.rel = 'noopener';
+  a.href = 'https://wa.me/919817357347?text=Hi%20Priyanshu%2C%20I%20need%20a%20video%20edited.';
+  a.setAttribute('aria-label', 'Message on WhatsApp');
+  a.innerHTML = '<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" d="M4 4h16v12H9l-5 4V4z"/></svg>';
+  document.body.appendChild(a);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var box = document.createElement('div');
+  box.id = 'fx-dots'; box.setAttribute('aria-hidden', 'true');
+  for (var i = 0; i < 18; i++) {
+    var p = document.createElement('i'), s = 2 + Math.random() * 4;
+    p.style.cssText = 'left:' + Math.random() * 100 + '%;width:' + s + 'px;height:' + s + 'px;animation-duration:' + (9 + Math.random() * 10) + 's;animation-delay:-' + Math.random() * 15 + 's';
+    box.appendChild(p);
+  }
+  document.body.appendChild(box);
+
+  /* name arrives letter by letter */
+  var h = document.querySelector('.hero h1');
+  if (!h) return;
+  var w = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), t;
+  while ((t = w.nextNode())) if (t.nodeValue.trim() === 'PRIYANSHU' || t.nodeValue.trim() === 'Priyanshu') break;
+  if (!t) return;
+  var f = document.createDocumentFragment();
+  t.nodeValue.trim().split('').forEach(function (c, n) {
+    var sp = document.createElement('span');
+    sp.className = 'fx-l'; sp.textContent = c; sp.style.animationDelay = n * 0.08 + 's';
+    f.appendChild(sp);
+  });
+  t.parentNode.replaceChild(f, t);
+})();
