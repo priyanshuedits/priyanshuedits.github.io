@@ -244,7 +244,49 @@ fetch('https://priyanshuedits.goatcounter.com/counter/TOTAL.json')
   a.textContent = 'WhatsApp'; a.target = '_blank'; a.rel = 'noopener';
   a.href = 'https://wa.me/919817357347?text=Hi%20Priyanshu%2C%20I%20need%20a%20video%20edited.';
   q.appendChild(a);
-  say('Hi! I am the assistant bot. Tap a question below.');
+  say('Hi! Type a message or tap a button. Try "sample" or "order".');
+
+  var row = document.createElement('div'), inp = document.createElement('input'), send = document.createElement('button');
+  row.className = 'bot-in';
+  inp.placeholder = 'Type here...'; inp.setAttribute('aria-label', 'Your message');
+  send.type = 'button'; send.textContent = '\u27A4'; send.setAttribute('aria-label', 'Send');
+  row.appendChild(inp); row.appendChild(send); box.appendChild(row);
+  var step = 0, name = '';
+  function go(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    setTimeout(function () { box.hidden = true; el.scrollIntoView({ behavior: 'smooth' }); }, 700);
+  }
+  function wa(label, text) {
+    var l = document.createElement('a'), m = document.createElement('div');
+    l.href = 'https://wa.me/919817357347?text=' + encodeURIComponent(text);
+    l.target = '_blank'; l.rel = 'noopener'; l.textContent = label;
+    m.appendChild(l); log.appendChild(m); log.scrollTop = log.scrollHeight;
+  }
+  function reply(text) {
+    var t = text.toLowerCase();
+    if (/cancel/.test(t)) { step = 0; say('Order cancelled.'); return; }
+    if (step === 1) { name = text; step = 2; say('Thanks ' + name + '! How long is the final video (in minutes)?'); return; }
+    if (step === 2) {
+      var n = parseFloat(t);
+      if (!(n > 0)) { say('Please type the minutes as a number, for example 5.'); return; }
+      var price = n <= 10 ? '\u20B9100' : n <= 20 ? '\u20B9300' : n <= 30 ? '\u20B9700' : '';
+      step = 0; say(price ? 'Estimated price: ' + price : 'For this length, please ask the price on WhatsApp.');
+      wa('Send order on WhatsApp', 'Hi Priyanshu, I am ' + name + '. I want a ' + n + ' minute video edited.' + (price ? ' Estimate: ' + price + '.' : ''));
+      return;
+    }
+    if (/sample|work|video dikha|example/.test(t)) { say('Taking you to my samples.'); go('work'); }
+    else if (/order|book|edit karwa|edit krwa|edit krva/.test(t)) { step = 1; say('Great! What is your name? (type "cancel" to stop)'); }
+    else if (/price|rate|cost|paisa|kitne|charge/.test(t)) { say(qa[0][1]); go('pricing'); }
+    else if (/contact|number|whatsapp|call/.test(t)) { say('Taking you to the contact section.'); go('contact'); }
+    else if (/time|deliver|din|kab/.test(t)) say(qa[2][1]);
+    else if (/^(hi|hello|hey|hlo)\b/.test(t)) say('Hello! Ask me about samples, price or an order.');
+    else { say('I did not understand that. You can ask Priyanshu directly:'); wa('Ask on WhatsApp', 'Hi Priyanshu, ' + text); }
+  }
+  function submit() { var v = inp.value.trim(); if (!v) return; inp.value = ''; say(v, true); reply(v); }
+  send.onclick = submit;
+  inp.onkeydown = function (e) { if (e.key === 'Enter') submit(); };
+  q.children[3].onclick = function () { say('Samples?', true); reply('sample'); };
   btn.onclick = function () { box.hidden = !box.hidden; };
   document.body.appendChild(box); document.body.appendChild(btn);
 })();

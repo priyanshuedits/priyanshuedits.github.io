@@ -281,3 +281,9 @@ footer{padding-bottom:88px}
 .bot-log .me{align-self:flex-end;background:var(--accent-strong);color:#fff}
 .bot-q{display:flex;flex-wrap:wrap;gap:6px;padding:10px;border-top:1px solid var(--line)}
 .bot-q button,.bot-q a{font:inherit;font-size:14px;padding:6px 10px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--text);text-decoration:none;cursor:pointer}
+.bot-in{display:flex;gap:6px;padding:0 10px 10px}
+.bot-in input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 12px;border-radius:99px;border:1px solid var(--line);background:var(--surface-2);color:var(--text)}
+.bot-in button{width:40px;border-radius:50%;border:0;background:var(--accent-strong);color:#fff}
+.bot-log div{flex-shrink:0}
+.bot-log a{color:var(--accent-ink);font-weight:600}
+.bot-log{min-height:90px}
