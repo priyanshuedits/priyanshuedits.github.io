@@ -162,7 +162,7 @@
   var sel = document.getElementById('calc-len');
   if (!sel) return;
   function update() {
-    var v = sel.value.split('|'), price = +v[0] ? '\u20B9' + v[0] : 'Ask on WhatsApp';
+    var v = sel.value.split('|'), price = +v[0] ? '\u20B9' + v[0] : 'WhatsApp par poochhein';
     document.getElementById('calc-price').textContent = price;
     document.getElementById('calc-wa').href = 'https://wa.me/919817357347?text=' +
       encodeURIComponent('Hi Priyanshu, I want a video edited. Length: ' + v[1] + (+v[0] ? '. Estimate: ' + price + '.' : '. Please share the price.'));
@@ -192,7 +192,7 @@ fetch('https://priyanshuedits.goatcounter.com/counter/TOTAL.json')
 
   var box = document.createElement('div');
   box.id = 'fx-dots'; box.setAttribute('aria-hidden', 'true');
-  for (var i = 0; i < 18; i++) {
+  for (var i = 0; i < (innerWidth < 700 ? 8 : 18); i++) {
     var p = document.createElement('i'), s = 2 + Math.random() * 4;
     p.style.cssText = 'left:' + Math.random() * 100 + '%;width:' + s + 'px;height:' + s + 'px;animation-duration:' + (9 + Math.random() * 10) + 's;animation-delay:-' + Math.random() * 15 + 's';
     box.appendChild(p);
@@ -217,11 +217,11 @@ fetch('https://priyanshuedits.goatcounter.com/counter/TOTAL.json')
 /* chat bot: ready-made answers */
 (function () {
   var qa = [
-    ['Price?', 'Up to 10 minutes: \u20B9100. 10-20 minutes: \u20B9300. 20-30 minutes: \u20B9700. Longer videos: ask on WhatsApp.'],
-    ['What do you edit?', 'Anime, gaming, Reels, YouTube Shorts and cinematic videos.'],
-    ['Delivery time?', 'It depends on the video. Please ask on WhatsApp before ordering.'],
-    ['Samples?', 'Scroll to "Selected work" to watch my edits.'],
-    ['How to order?', 'Tap "WhatsApp" below and send your clips, video length and style.']
+    ['Price?', '10 minute tak \u20B9100, 10-20 minute \u20B9300, 20-30 minute \u20B9700. Isse lambi video ka price WhatsApp par poochhein.'],
+    ['Kya edit karte ho?', 'Anime, gaming, Reels, YouTube Shorts aur cinematic videos.'],
+    ['Kitna time?', 'Time video par depend karta hai. Order se pehle WhatsApp par poochh lein.'],
+    ['Samples?', '"Selected work" section mein mere edits dekhein.'],
+    ['Order kaise?', '"order" likhein, ya WhatsApp par apni clips, video length aur style bhejein.']
   ];
   var btn = document.createElement('button'), box = document.createElement('div');
   btn.type = 'button'; btn.className = 'bot-btn'; btn.textContent = '\uD83E\uDD16';
@@ -244,11 +244,11 @@ fetch('https://priyanshuedits.goatcounter.com/counter/TOTAL.json')
   a.textContent = 'WhatsApp'; a.target = '_blank'; a.rel = 'noopener';
   a.href = 'https://wa.me/919817357347?text=Hi%20Priyanshu%2C%20I%20need%20a%20video%20edited.';
   q.appendChild(a);
-  say('Hi! Type a message or tap a button. Try "sample" or "order".');
+  say('Hi! Sawaal likhein ya button dabayein. "sample" ya "order" likh kar dekhein.');
 
   var row = document.createElement('div'), inp = document.createElement('input'), send = document.createElement('button');
   row.className = 'bot-in';
-  inp.placeholder = 'Type here...'; inp.setAttribute('aria-label', 'Your message');
+  inp.placeholder = 'Yahan likhein...'; inp.setAttribute('aria-label', 'Your message');
   send.type = 'button'; send.textContent = '\u27A4'; send.setAttribute('aria-label', 'Send');
   row.appendChild(inp); row.appendChild(send); box.appendChild(row);
   var step = 0, name = '';
@@ -265,23 +265,23 @@ fetch('https://priyanshuedits.goatcounter.com/counter/TOTAL.json')
   }
   function reply(text) {
     var t = text.toLowerCase();
-    if (/cancel/.test(t)) { step = 0; say('Order cancelled.'); return; }
-    if (step === 1) { name = text; step = 2; say('Thanks ' + name + '! How long is the final video (in minutes)?'); return; }
+    if (/cancel/.test(t)) { step = 0; say('Order cancel ho gaya.'); return; }
+    if (step === 1) { name = text; step = 2; say('Thanks ' + name + '! Final video kitne minute ki chahiye?'); return; }
     if (step === 2) {
       var n = parseFloat(t);
-      if (!(n > 0)) { say('Please type the minutes as a number, for example 5.'); return; }
+      if (!(n > 0)) { say('Sirf number likhein, jaise 5.'); return; }
       var price = n <= 10 ? '\u20B9100' : n <= 20 ? '\u20B9300' : n <= 30 ? '\u20B9700' : '';
-      step = 0; say(price ? 'Estimated price: ' + price : 'For this length, please ask the price on WhatsApp.');
-      wa('Send order on WhatsApp', 'Hi Priyanshu, I am ' + name + '. I want a ' + n + ' minute video edited.' + (price ? ' Estimate: ' + price + '.' : ''));
+      step = 0; say(price ? 'Andaazan price: ' + price : 'Is length ka price WhatsApp par poochhein.');
+      wa('WhatsApp par order bhejein', 'Hi Priyanshu, I am ' + name + '. I want a ' + n + ' minute video edited.' + (price ? ' Estimate: ' + price + '.' : ''));
       return;
     }
-    if (/sample|work|video dikha|example/.test(t)) { say('Taking you to my samples.'); go('work'); }
-    else if (/order|book|edit karwa|edit krwa|edit krva/.test(t)) { step = 1; say('Great! What is your name? (type "cancel" to stop)'); }
+    if (/sample|work|video dikha|example/.test(t)) { say('Chaliye samples dikhata hoon.'); go('work'); }
+    else if (/order|book|edit karwa|edit krwa|edit krva/.test(t)) { step = 1; say('Badhiya! Aapka naam? (rokne ke liye "cancel" likhein)'); }
     else if (/price|rate|cost|paisa|kitne|charge/.test(t)) { say(qa[0][1]); go('pricing'); }
-    else if (/contact|number|whatsapp|call/.test(t)) { say('Taking you to the contact section.'); go('contact'); }
+    else if (/contact|number|whatsapp|call/.test(t)) { say('Contact section par le chalta hoon.'); go('contact'); }
     else if (/time|deliver|din|kab/.test(t)) say(qa[2][1]);
-    else if (/^(hi|hello|hey|hlo)\b/.test(t)) say('Hello! Ask me about samples, price or an order.');
-    else { say('I did not understand that. You can ask Priyanshu directly:'); wa('Ask on WhatsApp', 'Hi Priyanshu, ' + text); }
+    else if (/^(hi|hello|hey|hlo)\b/.test(t)) say('Hello! Samples, price ya order ke baare mein poochhein.');
+    else { say('Ye samajh nahi aaya. Seedha Priyanshu se poochhein:'); wa('Ask on WhatsApp', 'Hi Priyanshu, ' + text); }
   }
   function submit() { var v = inp.value.trim(); if (!v) return; inp.value = ''; say(v, true); reply(v); }
   send.onclick = submit;
@@ -289,4 +289,28 @@ fetch('https://priyanshuedits.goatcounter.com/counter/TOTAL.json')
   q.children[3].onclick = function () { say('Samples?', true); reply('sample'); };
   btn.onclick = function () { box.hidden = !box.hidden; };
   document.body.appendChild(box); document.body.appendChild(btn);
+})();
+
+/* work filter */
+(function () {
+  var grid = document.querySelector('.work-grid');
+  if (!grid) return;
+  var bar = document.createElement('div');
+  bar.className = 'filter'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Filter videos');
+  ['All', 'Anime', 'Phone'].forEach(function (name, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = name; b.setAttribute('aria-pressed', i === 0);
+    b.onclick = function () {
+      bar.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      Array.prototype.forEach.call(grid.children, function (c) {
+        var v = c.querySelector('video'), phone = !!v && /iphone|camera/.test(v.getAttribute('src'));
+        var show = name === 'All' || (c.classList.contains('work') && phone === (name === 'Phone'));
+        c.style.display = show ? '' : 'none';
+        if (show) c.classList.add('in', 'visible');
+        else if (v) v.pause();
+      });
+    };
+    bar.appendChild(b);
+  });
+  grid.parentNode.insertBefore(bar, grid);
 })();
