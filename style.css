@@ -330,3 +330,6 @@ footer{padding-bottom:88px}
 .faq details{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px;background:var(--surface)}
 .faq summary{font-weight:700;cursor:pointer}
 .faq p{color:var(--muted);margin:10px 0 0}
+
+/* fix: name must be visible */
+.hero h1 .h1-name,.hero h1 .h1-name .fx-l{background:none;color:#fff;-webkit-text-fill-color:#fff}
