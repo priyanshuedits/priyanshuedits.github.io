@@ -299,3 +299,34 @@ footer{padding-bottom:88px}
 .svc{border:0;display:grid;gap:14px}
 .svc li{border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,var(--surface-2),var(--surface));overflow:hidden}
 .svc a{padding-left:18px;padding-right:18px}
+
+/* ===== REDESIGN: studio layout ===== */
+.hero{text-align:center}
+.hero h1 .h1-name{display:block;font-size:clamp(3rem,14vw,8rem);background:linear-gradient(180deg,#fff 40%,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 .h1-name .fx-l{color:#fff}
+.hero h1 .h1-role{display:inline-block;font-size:clamp(.9rem,3.5vw,1.4rem);letter-spacing:.5em;text-transform:uppercase;border-block:1px solid var(--line);padding:10px 0 10px .5em;margin-top:12px}
+.hero .cta-row,.hero .chips{justify-content:center}
+.sec-head{text-align:left;margin-left:0;border-left:6px solid var(--accent);padding-left:18px}
+.sec-head::after{display:none}
+.sec-head h2{text-transform:uppercase;font-size:clamp(2.2rem,9vw,4.5rem);line-height:1}
+/* work: swipe filmstrip */
+.work-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding-bottom:18px}
+.work-grid>*{flex:0 0 min(76%,300px);scroll-snap-align:center}
+.work{border-radius:6px;border-width:2px;transform:none}
+/* services: tiles */
+.svc{grid-template-columns:repeat(2,minmax(0,1fr))}
+.svc li{border-radius:4px 28px}
+.svc li:first-child{grid-column:1/-1;background:linear-gradient(135deg,var(--accent-strong),var(--surface))}
+.svc a{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:18px;height:100%}
+.svc .t{font-size:1.25rem}.svc .d{font-size:14px}.svc li:first-child .d{color:#fff}.svc .a{align-self:flex-end;margin-top:auto}
+/* steps: timeline */
+.steps{display:block;border-left:2px solid var(--accent);padding-left:26px;margin-left:12px}
+.steps li{position:relative;margin-bottom:18px;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0 0 16px}
+.steps .sn{position:absolute;left:-41px;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--accent-strong);color:#fff;margin:0}
+/* pricing and contact: ticket and panel */
+.price{display:flex;flex-direction:column;border:2px dashed var(--accent);border-radius:8px;text-align:center}
+.price .calc{justify-items:center;order:0}
+.contact .wrap{border:1px solid var(--line);border-radius:4px 40px;padding-top:28px;padding-bottom:28px;background:var(--surface)}
+.faq details{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px;background:var(--surface)}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{color:var(--muted);margin:10px 0 0}
