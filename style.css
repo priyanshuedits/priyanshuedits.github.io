@@ -333,3 +333,21 @@ footer{padding-bottom:88px}
 
 /* fix: name must be visible */
 .hero h1 .h1-name,.hero h1 .h1-name .fx-l{background:none;color:#fff;-webkit-text-fill-color:#fff}
+
+/* ===== simple premium ===== */
+.ring-wrap,.marquee,.ticker,.timeline,#fx-dots,.fx-wa{display:none!important}
+.fx-l{animation:none}
+.hero-grid{display:block;max-width:720px;margin-inline:auto}
+.hero{padding-bottom:48px}
+.section{padding-block:56px}
+.sec-head{border:0;padding-left:0;text-align:center;margin-inline:auto}
+.sec-head h2{text-transform:none;font-size:clamp(1.8rem,6vw,2.8rem);line-height:1.15}
+.bot-btn{bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.bot-box{bottom:calc(82px + env(safe-area-inset-bottom,0px))}
+.svc li,.svc li:first-child,.contact .wrap,.price{border-radius:16px}
+.svc li:first-child{background:var(--surface)}
+.svc li:first-child .d{color:var(--muted)}
+.price{border:1px solid var(--line)}
+.work{border-width:1px;border-radius:16px}
+.btn:hover,.btn:active{transform:none;box-shadow:none}
+.marq,.tl,.spot{display:none!important}
